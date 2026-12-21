@@ -13,5 +13,15 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Protected routes (hanya untuk authenticated users)
 Route::middleware('auth')->group(function () {
-    Route::resource('buku', BukuController::class)->except('show');
+    // Index route - accessible to all authenticated users
+    Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+    
+    // Write operations - only for admin (via gate)
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::get('/buku/create', [BukuController::class, 'create'])->name('buku.create');
+        Route::post('/buku', [BukuController::class, 'store'])->name('buku.store');
+        Route::get('/buku/{buku}/edit', [BukuController::class, 'edit'])->name('buku.edit');
+        Route::put('/buku/{buku}', [BukuController::class, 'update'])->name('buku.update');
+        Route::delete('/buku/{buku}', [BukuController::class, 'destroy'])->name('buku.destroy');
+    });
 });
