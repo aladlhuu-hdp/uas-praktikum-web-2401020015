@@ -11,12 +11,27 @@
         @csrf
         <button type="submit">Keluar</button>
     </form>
+
+    <form method="GET" action="{{ route('buku.index') }}">
+        <p>Cari judul <input name="cari" value="{{ $cari }}"></p>
+        <p>Kategori
+            <select name="kategori_id">
+                <option value="">Semua</option>
+                @foreach ($kategoris as $kategori)
+                    <option value="{{ $kategori->id }}" @selected((string)$kategoriId === (string)$kategori->id)>{{ $kategori->nama }}</option>
+                @endforeach
+            </select>
+        </p>
+        <button type="submit">Terapkan</button>
+    </form>
+
     @can('kelola-buku')
         <p><a href="{{ route('buku.create') }}">Tambah Buku</a></p>
     @endcan
     @if (session('status'))
-        <p style="color: green;">{{ session('status') }}</p>
+        <p>{{ session('status') }}</p>
     @endif
+
     <table border="1">
         <tr>
             <th>Kode</th>
@@ -26,7 +41,7 @@
                 <th>Aksi</th>
             @endcan
         </tr>
-        @foreach ($bukus as $buku)
+        @forelse ($bukus as $buku)
             <tr>
                 <td>{{ $buku->kode }}</td>
                 <td>{{ $buku->judul }}</td>
@@ -34,7 +49,7 @@
                 @can('kelola-buku')
                     <td>
                         <a href="{{ route('buku.edit', $buku) }}">Ubah</a>
-                        <form action="{{ route('buku.destroy', $buku) }}" method="POST" style="display: inline;">
+                        <form method="POST" action="{{ route('buku.destroy', $buku) }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit">Hapus</button>
@@ -42,7 +57,11 @@
                     </td>
                 @endcan
             </tr>
-        @endforeach
+        @empty
+            <tr>
+                <td colspan="{{ auth()->user()->can('kelola-buku') ? 4 : 3 }}">Buku tidak ditemukan.</td>
+            </tr>
+        @endforelse
     </table>
 </body>
 </html>
