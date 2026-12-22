@@ -1,47 +1,86 @@
-# Sistem Inventaris Laboratorium (Tipe B)
+# Sistem Reservasi Ruang Kampus
 
-Studi kasus Praktikum Pemrograman Web Modul 1–7 (INF11197).
-Aplikasi CRUD inventaris laboratorium dengan Laravel, PDO, MariaDB/MySQL, dan Blade.
+Aplikasi reservasi ruang kampus berbasis Laravel untuk mengelola pengajuan penggunaan ruangan oleh mahasiswa serta proses persetujuan oleh administrator.
 
-- Nama: `Al Adlhu Sodri Niwrad`
-- NIM: 2401020015
+## Identitas
+
+- **Nama:** Al Adlhu Sodri Niwrad
+- **NIM:** 2401020015
+- **Mata Kuliah:** Praktikum Pemrograman Web (INF11197)
+- **Paket UAS:** Paket A — Reservasi Ruang Kampus
 
 ## Fitur
-- Read, Create, Update, Delete data inventaris
-- Pencarian pada `kode_barang`, `nama_barang`, dan `nomor_aset`
-- Filter berdasarkan ruang
-- Validasi server-side, pencegahan duplikat, dan error handling yang aman
-- Fungsi `statusUsiaAset()` (Baru jika tahun ≥ 2023, selain itu Lama)
 
-## Struktur Data
-- `ruang` (master): `id`, `nama_ruang`
-- `inventaris`: `id`, `kode_barang`, `nama_barang`, `nomor_aset`, `tahun_perolehan`, `ruang_id`, `created_at`, `updated_at`
+- Autentikasi pengguna.
+- Pengajuan reservasi ruang kampus.
+- Validasi data pengajuan.
+- Persetujuan dan penolakan pengajuan oleh administrator.
+- Pembatasan akses berdasarkan role pengguna.
+- Pembatasan akses terhadap pengajuan milik pengguna lain.
+- Pembatalan pengajuan.
+- Pencegahan keputusan berulang terhadap pengajuan.
+- Proteksi output untuk mencegah XSS.
 
-Skema dan data awal ada di `database/inventaris_lab_2401020015.sql`.
+## Teknologi
 
-## Route
-| Method | URI | Fungsi |
-|---|---|---|
-| GET | `/inventaris` | Indeks, pencarian, filter |
-| POST | `/inventaris` | Create |
-| GET | `/inventaris/{id}/edit` | Form edit |
-| PUT | `/inventaris/{id}` | Update |
-| DELETE | `/inventaris/{id}` | Delete |
+- PHP
+- Laravel
+- MariaDB / MySQL
+- Blade Template
+- PHPUnit
 
-## Cara Menjalankan
-1. Instal dependensi: `composer install`
-2. Salin konfigurasi: `cp .env.example .env`, lalu isi `DB_USERNAME` dan `DB_PASSWORD` sesuai MariaDB Anda.
-3. Buat key: `php artisan key:generate`
-4. Impor database: `mysql -u root -p < database/inventaris_lab_2401020015.sql`
-5. Jalankan server: `php artisan serve`, lalu buka http://127.0.0.1:8000/inventaris
+## Instalasi dan Menjalankan Aplikasi
+
+1. Instal dependensi:
+
+   ```bash
+   composer install
+   ```
+2. Salin file konfigurasi:
+
+   ```bash
+   cp .env.example .env
+   ```
+3. Atur konfigurasi database pada `.env`.
+4. Generate application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+5. Jalankan migrasi dan seeder:
+
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+6. Jalankan aplikasi:
+
+   ```bash
+   php artisan serve
+   ```
+7. Buka aplikasi melalui `http://127.0.0.1:8000`.
+
+## Akun Pengujian
+
+| Role    | Email                | Password |
+| ------- | -------------------- | -------- |
+| Admin   | admin@kampus.test    | password |
+| Pemohon | pemohon1@kampus.test | password |
+| Pemohon | pemohon2@kampus.test | password |
 
 ## Pengujian
+
+Jalankan pengujian menggunakan perintah:
+
 ```bash
-php artisan test --filter=InventarisCrudTest
+php artisan test tests/Feature/UasPaketAPermintaanTest.php
 ```
 
-## Keamanan
-- Semua query memakai PDO prepared statement.
-- Kesalahan dicatat dengan `report()`, pengguna hanya melihat pesan singkat.
-- `.env` tidak disertakan di repository.
+Hasil pengujian terakhir:
 
+- **8 tests passed**
+- **57 assertions**
+- Seluruh skenario pengujian berhasil.
+
+## Catatan
+
+File `.env` tidak disertakan dalam repository. Gunakan `.env.example` sebagai acuan konfigurasi lingkungan lokal.
