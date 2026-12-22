@@ -11,11 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('bukus', function (Blueprint $table) {
+        Schema::create('permintaans', function (Blueprint $table) {
             $table->id();
             $table->string('kode', 10)->unique();
-            $table->string('judul');
-            $table->foreignId('kategori_id')->constrained('kategoris');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('ruang_id')->constrained('ruangs')->cascadeOnDelete();
+            $table->string('catatan', 200);
+            $table->string('status', 20)->default('menunggu');
+            $table->string('catatan_admin', 200)->nullable();
             $table->timestamps();
         });
     }
@@ -25,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('bukus');
+        Schema::dropIfExists('permintaans');
     }
 };

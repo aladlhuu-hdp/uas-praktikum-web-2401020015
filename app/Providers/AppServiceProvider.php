@@ -25,9 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Define gate for book management
-        Gate::define('kelola-buku', function (User $user): bool {
-            return $user->role === 'admin';
+        // Define gate for Paket A room reservation approval (admin only)
+        Gate::define('kelola-permintaan', function (User $user): bool {
+            return $user->isAdmin();
         });
 
         $this->configureDefaults();

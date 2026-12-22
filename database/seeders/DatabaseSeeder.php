@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,13 +16,37 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $users = [
+            [
+                'name' => 'admin',
+                'email' => 'admin@kampus.test',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+            ],
+            [
+                'name' => 'pemohon_1',
+                'email' => 'pemohon1@kampus.test',
+                'password' => Hash::make('password'),
+                'role' => 'pemohon',
+            ],
+            [
+                'name' => 'pemohon_2',
+                'email' => 'pemohon2@kampus.test',
+                'password' => Hash::make('password'),
+                'role' => 'pemohon',
+            ],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        foreach ($users as $user) {
+            User::updateOrCreate(
+                ['email' => $user['email']],
+                $user,
+            );
+        }
+
+        $this->call([
+            RuangSeeder::class,
+            PermintaanSeeder::class,
         ]);
-
-        $this->call([KategoriSeeder::class, BukuSeeder::class]);
     }
 }

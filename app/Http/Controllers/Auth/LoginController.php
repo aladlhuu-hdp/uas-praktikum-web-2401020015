@@ -32,7 +32,7 @@ class LoginController extends Controller
 
         if (Auth::attempt($data)) {
             $request->session()->regenerate();
-            return redirect()->intended(route('buku.index'));
+            return redirect()->intended(route('permintaan.index'));
         }
 
         return back()->withErrors(['email' => 'Email atau kata sandi salah.'])
